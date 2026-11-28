@@ -50,7 +50,7 @@ Set `BRIDGE_SEND` to its executable path.
 The helper must meet this contract:
 
 - Accept exactly two arguments: the destination terminal name and the complete message text.
-- Read the message from the second argument. The bridge supplies no standard input.
+- Read the message from the second argument. The bridge connects standard input to an empty source that returns EOF.
 - Treat the message as data. The bridge invokes the executable directly, without a shell.
 - Exit with code 0 only after it sends the message successfully.
 - Exit with a nonzero code if it cannot send the message. The bridge keeps the request and retries it.
@@ -188,7 +188,7 @@ The screen text of a permission prompt can hide part of a crafted command. So Al
 - `ref` includes the record, with its process ID and time. A new record changes `ref`, so an Allow for an older prompt gets 409. A blinking `●` at the start of a line does not change `ref`.
 - Allow writes a grant: a new file `<HC_TERMINAL_ID>.grant.<random>.json` with the exact command, the folder, the agent process ID, the session ID, and the time. Then the bridge presses Esc and tells the agent to run the same command again.
 - The same `record` hook uses the grant when the agent runs the command again. Before it writes a new record, it looks for grant files of the terminal. For each grant file, it first moves the file to a name of its own, then reads it. So two hooks cannot use one grant. It answers the prompt with `{"behavior": "allow"}` only if all of these are the same as in the grant: the command, character for character, the folder, the session ID, and the agent process ID. The grant must be at most 2 minutes old. A used or expired grant is removed. A grant for another call goes back under its name. Any other command gets the normal prompt.
-- The grant answers the `PermissionRequest` event. Each command still needs approval in the terminal or in Postbox.
+- The grant answers the `PermissionRequest` event. Each command that shows a prompt needs approval in the terminal or in Postbox.
 - So an Allow can only allow the exact command that the pop-out showed, one time, in the same folder, for the same agent.
 - The hook prints only an allow answer and exits with code 0. It needs `/usr/bin/python3`, version 3.11 or newer.
 - A process of the same user can write a false grant. It can also press keys in the terminal with `hc`, so the grant does not give it more access.

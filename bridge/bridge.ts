@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
 import { DatabaseSync } from "node:sqlite";
 import { lstat, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
@@ -21,6 +21,17 @@ const H_REPLY_HINT = 'Answer the user with POST /journal on the Postbox journal 
 export type Message = { target: "assistant" | "hypervisor"; text: string };
 
 export type Forward = (text: string, target: Message["target"]) => Promise<void>;
+
+export function sendWithHelper(executable: string, terminal: string, text: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(executable, [terminal, text], { stdio: "ignore" });
+    child.once("error", reject);
+    child.once("close", (code, signal) => {
+      if (code === 0) resolve();
+      else reject(new Error(`send helper failed: ${signal ?? code}`));
+    });
+  });
+}
 
 export function flatten(text: string) {
   return text.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+/gu, " ").trim();
@@ -211,7 +222,7 @@ if (import.meta.main) {
   const hooksSince = Number(process.env.BRIDGE_HOOKS_SINCE_MS ?? 0) || 0;
   const logistics = new Logistics(hc, new SqliteLedger(process.env.BRIDGE_OUTBOX ?? "bridge-outbox.db"), pending, undefined, hooksSince, stateFileReader());
   startBridge(parseTarget(listen), outbox, async (text, target) => {
-    await run(sendHelper, [target === "hypervisor" ? hypervisor : terminal, text]);
+    await sendWithHelper(sendHelper, target === "hypervisor" ? hypervisor : terminal, text);
   }, 15_000, logistics);
   console.log(`bridge forwards to ${terminal} and ${hypervisor}`);
 }

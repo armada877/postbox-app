@@ -23,7 +23,6 @@ const app = startPostbox({
   page: parseTarget(required("POSTBOX_PAGE")),
   journalApi: parseTarget(required("POSTBOX_JOURNAL_API")),
 });
-console.log(devNoAuth ? "postbox started WITHOUT login and passkey checks" : "postbox started");
 
 function stop() {
   app.close();
@@ -32,3 +31,4 @@ function stop() {
 
 process.once("SIGTERM", stop);
 process.once("SIGINT", stop);
+console.log(devNoAuth ? "postbox started WITHOUT login and passkey checks" : "postbox started");
