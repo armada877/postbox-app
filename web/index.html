@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="dark">
+  <title>Postbox</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <div class="frame">
+    <header class="top">
+      <div class="sys" id="sys">SYS // LOADING</div>
+      <h1>Postbox</h1>
+      <button class="btn" id="sign-out" type="button" hidden>Sign out everywhere</button>
+    </header>
+    <nav class="tabs" aria-label="Views">
+      <a class="tab" id="tab-triage" href="#triage"><span class="n" id="n-triage">0</span><span class="t">Now</span><span class="l">Triage</span></a>
+      <a class="tab" id="tab-approve" href="#approve"><span class="n" id="n-approve">0</span><span class="t">Waiting</span><span class="l">Approve</span></a>
+      <a class="tab" id="tab-logistics" href="#logistics"><span class="n" id="n-logistics">0</span><span class="t">Agents</span><span class="l">Logistics</span></a>
+      <a class="tab" id="tab-chat" href="#chat"><span class="n">&gt;_</span><span class="t">Ask</span><span class="l">Chat</span></a>
+    </nav>
+    <main>
+      <section class="view" id="v-triage" aria-label="Triage"></section>
+      <section class="view" id="v-approve" aria-label="Actions to approve"></section>
+      <section class="view" id="v-logistics" aria-label="Agent questions"></section>
+      <section class="view" id="v-chat" aria-label="Chat"></section>
+      <section class="view" id="v-item" aria-label="Item"></section>
+    </main>
+  </div>
+</body>
+</html>

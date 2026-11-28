@@ -1,0 +1,14 @@
+[
+  { "type": "triage", "body": { "id": "i-lease", "group": "needs_you", "title": "Example Owners Group", "summary": "The owners want a yes on a two-year lease by Friday.", "reason": "A deadline falls in 4 days.", "action_ids": ["a-reply"] } },
+  { "type": "triage", "body": { "id": "i-pickup", "group": "needs_you", "title": "Example Freight", "summary": "The pickup window moved to Thursday.", "reason": "It clashes with a talk.", "action_ids": ["a-calendar"] } },
+  { "type": "triage", "body": { "id": "i-dev", "group": "waiting", "title": "Example Dev", "summary": "Dev owes a draft of the spec.", "reason": "Two days late.", "action_ids": [] } },
+  { "type": "triage", "body": { "id": "i-bank", "group": "done", "title": "Example Bank", "summary": "A payment arrived and was filed.", "reason": "No action is left.", "action_ids": ["a-file"] } },
+  { "type": "triage", "body": { "id": "i-news", "group": "ignored", "title": "Example Weekly", "summary": "A newsletter.", "reason": "Never opened in 3 months.", "action_ids": ["a-unsub", "a-archive"] } },
+  { "type": "action", "body": { "id": "a-reply", "kind": "reply", "summary": "Confirm the two-year lease", "text": "Hi,\n\nI confirm the two-year term.\nPlease send the signed copy.\n\nThanks", "triage_id": "i-lease" } },
+  { "type": "action", "body": { "id": "a-calendar", "kind": "calendar", "summary": "Ask for Friday morning", "text": "Reply and ask for Friday, 09:00 to 11:00.", "triage_id": "i-pickup" } },
+  { "type": "action", "body": { "id": "a-unsub", "kind": "unsubscribe", "summary": "Unsubscribe from Example Weekly", "text": "Send the unsubscribe request.", "triage_id": "i-news" } },
+  { "type": "action", "body": { "id": "a-archive", "kind": "archive", "summary": "Archive Example Weekly", "text": "Archive all 14 issues.", "triage_id": "i-news" } },
+  { "type": "action", "body": { "id": "a-file", "kind": "archive", "summary": "File the payment notice", "text": "Archive the notice in Paperwork.", "state": "done", "triage_id": "i-bank" } },
+  { "type": "chat", "body": { "text": "I sorted 5 items. 2 need you. Do the lease first, then the pickup." } },
+  { "type": "hypervisor", "body": { "text": "Fake h: three owners run. o-made-up-look waits for your deploy answer." } }
+]

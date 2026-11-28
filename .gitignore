@@ -1,0 +1,4 @@
+node_modules/
+outbox/
+bridge-outbox.db
+*.db
